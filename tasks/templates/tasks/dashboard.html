@@ -1,0 +1,69 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+
+<h3>Dashboard</h3>
+
+<form method="get" class="row mb-3">
+    <div class="col">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search tasks">
+    </div>
+    <div class="col">
+        <select name="status" class="form-control">
+            <option value="all">All</option>
+            <option value="pending" {% if status == 'pending' %}selected{% endif %}>Pending</option>
+            <option value="completed" {% if status == 'completed' %}selected{% endif %}>Completed</option>
+        </select>
+    </div>
+    <div class="col">
+        <button class="btn btn-dark">Filter</button>
+        <a href="{% url 'export_tasks' %}" class="btn btn-success">Export CSV</a>
+    </div>
+</form>
+
+<div class="row text-center mb-4">
+    <div class="col"><div class="card p-2">Total<br><b>{{ total }}</b></div></div>
+    <div class="col"><div class="card p-2 text-success">Completed<br><b>{{ completed }}</b></div></div>
+    <div class="col"><div class="card p-2 text-warning">Pending<br><b>{{ pending }}</b></div></div>
+    <div class="col"><div class="card p-2 text-danger">Overdue<br><b>{{ overdue }}</b></div></div>
+</div>
+
+<a href="{% url 'add_task' %}" class="btn btn-primary mb-3">Add Task</a>
+
+{% for task in tasks %}
+<div class="card mb-2
+    {% if task.is_completed %} bg-success text-white
+    {% elif task.due_date < now %} overdue-card
+    {% endif %}">
+    <div class="card-body">
+        <h5 {% if task.is_completed %}style="text-decoration: line-through"{% endif %}>
+            {{ task.title }}
+        </h5>
+        <p>{{ task.description }}</p>
+        <p>Due: {{ task.due_date }}</p>
+        <p>Priority: {{ task.get_priority_display }}</p>
+
+        {% if not task.is_completed %}
+            <a href="{% url 'complete_task' task.id %}" class="btn btn-sm btn-success">Complete</a>
+            <a href="{% url 'edit_task' task.id %}" class="btn btn-sm btn-info">Edit</a>
+        {% endif %}
+        <a href="{% url 'delete_task' task.id %}" class="btn btn-sm btn-danger">Delete</a>
+    </div>
+</div>
+{% empty %}
+<p>No tasks found.</p>
+{% endfor %}
+
+<style>
+.overdue-card {
+    background-color: #dc3545;
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+</style>
+
+{% endblock %}

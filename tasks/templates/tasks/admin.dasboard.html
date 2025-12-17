@@ -1,0 +1,36 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+
+<h2>Admin Analytics Dashboard</h2>
+
+<div class="row text-center mt-4">
+    <div class="col">
+        <div class="card p-3 bg-primary text-white">
+            <h4>Total Users</h4>
+            <h2>{{ users }}</h2>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3 bg-dark text-white">
+            <h4>Total Tasks</h4>
+            <h2>{{ total_tasks }}</h2>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3 bg-success text-white">
+            <h4>Completed</h4>
+            <h2>{{ completed }}</h2>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3 bg-danger text-white">
+            <h4>Overdue</h4>
+            <h2>{{ overdue }}</h2>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

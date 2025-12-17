@@ -1,0 +1,35 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<h3>Your Tasks</h3>
+
+<a href="{% url 'add_task' %}" class="btn btn-primary mb-3">Add Task</a>
+
+{% for task in tasks %}
+<div class="card mb-2 {% if task.is_completed %}bg-success text-white{% endif %}">
+    <div class="card-body">
+        <h5>{{ task.title }}</h5>
+        <p>{{ task.description }}</p>
+        <p>Due: {{ task.due_date }}</p>
+        <p>Priority: {{ task.get_priority_display }}</p>
+
+        {% if not task.is_completed %}
+            <a href="{% url 'complete_task' task.id %}" class="btn btn-sm btn-success">Complete</a>
+        {% endif %}
+        <a href="{% url 'delete_task' task.id %}" class="btn btn-sm btn-danger">Delete</a>
+    </div>
+</div>
+{% empty %}
+<p>No tasks yet.</p>
+{% endfor %}
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
